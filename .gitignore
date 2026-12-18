@@ -3,4 +3,17 @@ dist/
 .ssr/
 .claude/
 .claudex/
-.impeccable/review/
+.gemini/
+.impeccable/
+.agents/
+.agent/
+
+# Internal planning, design & agent notes
+plan.md
+PLAN.md
+PLAN-*.md
+DESIGN.md
+PRODUCT.md
+CLAUDE.md
+AGENTS.md
+GEMINI.md
