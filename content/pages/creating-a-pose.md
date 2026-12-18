@@ -1,0 +1,40 @@
+A pose is a position and a heading. In KodiPursuit it is a `Point`: `x` and `y` in millimetres, and `theta` in degrees.
+
+## The field frame
+
+- Units are **millimetres and degrees**.
+- Heading is counter-clockwise positive, 0 to 360.
+- At heading 0, **+X is the robot's right** and **+Y is forward**.
+- The robot starts an OpMode at (0, 0) facing 0. Every position is measured from there.
+
+## Make a pose
+
+```java
+Point start = new Point(0, 0, 0);       // x, y in mm, theta in degrees
+Point pickup = new Point(600, 600, 90); // 600 mm right, 600 mm forward, turned to 90 degrees
+Point passThrough = new Point(400, 0);  // no theta: keep the current heading target
+```
+
+A `Point` made without `theta` has a `theta` of `NaN`, which means "keep the current heading target".
+
+## Read the robot's pose
+
+The robot knows where it is. Ask it for its pose, and for its speed and predicted stop point:
+
+```java
+Point p = bot.robot.pose();       // p.x and p.y in mm, p.theta in degrees
+MotionState m = bot.robot.motion(); // pose, raw and filtered velocity in mm/s, predicted stop
+```
+
+Poses print on telemetry as `(120.5, -30.0, 90.0 deg)`.
+
+## Use a pose in a path
+
+You do not hand a `Point` to the follower. You give it the numbers:
+
+| Call | What it means |
+|---|---|
+| `goTo(x, y)` | Go to this position and keep the current heading target. |
+| `goTo(x, y, degrees)` | Go to this position and turn to this heading. |
+
+The next page shows how to put several of them in a row: [creating a chained goTo](chained-goto.html).
