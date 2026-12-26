@@ -29,7 +29,7 @@ Bind your gamepads during init before pressing Start (note that `START + A` bind
 
 ## Starter values
 
-Set safe starter values in [KodiVisualizer](kodivisualiser-constants.html) (or FTC Dashboard) under `KodiConfig`, then raise them one at a time:
+Set safe starter values in [KodiVisualizer](kodivisualiser-constants.html) under `KodiConfig`, then raise them one at a time:
 
 | Parameter | Starter | Typical mid-size robot | What it controls |
 |---|---|---|---|

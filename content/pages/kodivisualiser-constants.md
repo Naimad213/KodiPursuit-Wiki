@@ -34,7 +34,7 @@ public class DriveTuning {
 
 Supported types are `boolean`, `byte`, `short`, `int`, `long`, `float`, `double`, their boxed types, `String`, enums, arrays of these, and your own objects with public fields (up to four levels deep). `char` and library collections such as lists are skipped, and the robot log explains why.
 
-If your project already uses FTC Dashboard's `@Config` (such as KodiPursuit's `KodiConfig`) or Panels' `@Configurable`, those classes show up automatically too. You can hide individual fields with Panels' `@IgnoreConfigurable`.
+If another library in your project uses Panels' `@Configurable` or another `@Config` annotation, those classes show up automatically too. You can hide individual fields with Panels' `@IgnoreConfigurable`.
 
 ## 2. Send the robot's pose and telemetry
 
@@ -83,6 +83,6 @@ The simulation is a port of the follower's own classes. The simulated drive has 
 
 ## Turn it off for matches
 
-`KodiVisualizer.setEnabled(false)` stops the server and the web page, and the robot controller app remembers that until you call `setEnabled(true)`. Anyone on the robot's Wi-Fi can open the app and change values, as with FTC Dashboard. Turn it off or remove the dependency for matches, and read the current Competition Manual.
+`KodiVisualizer.setEnabled(false)` stops the server and the web page, and the robot controller app remembers that until you call `setEnabled(true)`. Anyone on the robot's Wi-Fi can open the app and change values. Turn it off or remove the dependency for matches, and read the current Competition Manual.
 
 **Next steps:** try it without a robot in the [mock setup](kodivisualiser-mock.html).

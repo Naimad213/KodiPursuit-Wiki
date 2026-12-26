@@ -17,6 +17,6 @@ No other localizer is supported. You choose between them later with one line in 
 
 - **Android Studio.** KodiPursuit is used from an FTC project in Android Studio.
 - **FTC SDK 12.**
-- **A live tuning dashboard.** Use [KodiVisualizer](kodivisualiser-constants.html) (added with one Gradle line) to edit `KodiConfig` values and watch your robot on the field. FTC Dashboard also works if your team already uses it.
+- **KodiVisualizer.** Add [KodiVisualizer](kodivisualiser-constants.html) in `build.dependencies.gradle` to edit `KodiConfig` values live and watch your robot on the field.
 
 **Next steps:** go to [Installation](installation.html).

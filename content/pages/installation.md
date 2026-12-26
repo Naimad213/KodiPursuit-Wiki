@@ -14,7 +14,7 @@ KodiPursuit comes from JitPack. If the `allprojects { repositories { } }` block 
 maven { url = 'https://jitpack.io' }
 ```
 
-To tune `KodiConfig` values live and watch your robot on the field, add [KodiVisualizer](kodivisualiser-constants.html) in `build.dependencies.gradle` (you only need the Gradle dependency, not the repository):
+To tune `KodiConfig` values live and watch your robot on the field, add [KodiVisualizer](kodivisualiser-constants.html) in `build.dependencies.gradle` (you only need the Gradle repository and dependency below—you do not need to clone the repository):
 
 ```groovy
 repositories {
@@ -22,19 +22,6 @@ repositories {
 }
 dependencies {
     implementation 'io.github.naimad213:kodivisualizer:1.1.0'
-}
-```
-
-FTC Dashboard is **not** included in the stock FTC SDK project. If your team prefers to edit `KodiConfig` in FTC Dashboard as well, add its repository and dependency to `build.dependencies.gradle`:
-
-```groovy
-repositories {
-    maven { url = 'https://maven.brott.dev/' }
-}
-dependencies {
-    implementation('com.acmerobotics.dashboard:dashboard:0.6.0') {
-        exclude group: 'org.firstinspires.ftc'
-    }
 }
 ```
 

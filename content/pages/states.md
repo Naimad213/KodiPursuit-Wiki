@@ -29,7 +29,7 @@ if (bot.follower.status() == PathStatus.FINISHED) {
 - `FINISHED`: carry on.
 - `TIMED_OUT`: raise `timeoutSec` or `toleranceXY`, or check why the robot got stuck. See [Troubleshooting](troubleshooting.html).
 - `LOCALIZATION_LOST`: the odometry thread died or the Pinpoint was lost, and the follower stopped the motors.
-- `NOT_TUNED`: set the values the Driver Station lists above 0 in KodiVisualizer (or FTC Dashboard) under `KodiConfig`.
+- `NOT_TUNED`: set the values the Driver Station lists above 0 in KodiVisualizer under `KodiConfig`.
 - `KILLED`: someone called `kill()`, or an error ended the path. `follower.printTelemetry()` shows the error on telemetry (and `KodiPathing.getLastError()` holds it if you cast `bot.follower`).
 
 **Next steps:** change those values live in [KodiVisualizer](kodivisualiser-constants.html).
