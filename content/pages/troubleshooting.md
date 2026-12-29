@@ -9,12 +9,14 @@ Find what you see in the left column. The middle column says why, and the right 
 | Pose X and Y swapped, or forward is X | Pinpoint axes | `.forwardIsX(true)` (default) or `.forwardIsX(false)` on `PinpointConstants` |
 | Heading goes the wrong way (two wheels) | Control Hub orientation | Fix the logo / USB directions in `.hubOrientation(...)` |
 | Distance counts backwards | Encoder direction | `.encoderDirections(...)` on the `TwoWheelConstants` |
-| Pose drifts while turning in place | Pod offsets | Measure them and set `.forwardPodX(...)` / `.strafePodY(...)` / `.podOffsets(...)` |
+| Pose drifts while turning in place | Pod offsets | Measure them and set `.forwardPodX(...)` and `.strafePodY(...)` on `PinpointConstants`, or `.podOffsets(x, y)` on `TwoWheelConstants` |
 | Overshoots the target | Brake distance too short | Raise `vBr` / `hBr` / `rBr`, or lower `vV` |
 | Cuts corners too much | Lookahead too long | Lower `targetR` |
 | `NOT TUNED: set ...` and the robot will not move | Pursuit values are still 0 | Set the listed values above 0 in KodiVisualizer (`KodiConfig`) |
 | "TICKS_PER_MM is 0" (two wheels) | The encoder scale was never set | Set `KodiConfig.TICKS_PER_MM` for your wheels |
 | Path ends `TIMED_OUT` | A waypoint took longer than `timeoutSec`, or the tolerance is too tight | Raise `timeoutSec` or `toleranceXY` |
+| `Subsystem id N is already used by ...` | Two subsystems share an id | Give each its own id from 0 to 15 (lower runs first) |
+| Predicted stop jumps around | Raw velocity is noisy | Set `kalmanQ` and `kalmanR` above 0 (try 0.1 and 1), then check tuner test 9 |
 | The tuner ended with `KodiTuner EMERGENCY STOP` | START was pressed (or START + A while binding a gamepad) | Bind gamepads during init, then re-run the OpMode |
 
 ## KodiVisualizer
@@ -22,9 +24,10 @@ Find what you see in the left column. The middle column says why, and the right 
 | You see | Likely cause | Fix |
 |---|---|---|
 | The page does not load | The robot controller app was not restarted after deploying, or you are not on its Wi-Fi | Restart the app and join the robot's Wi-Fi |
-| Starts offline on `localhost:5173` | Local dev mode does not auto-connect until you ask | Start `npm run mock` (or your robot server) and click **Connect** |
+| Starts offline on `localhost:5173` | A first visit in local dev mode does not auto-connect. Once you have connected, the app remembers the address and connects on load | Start `npm run mock` (or your robot server) and click **Connect** |
 | "Reconnecting" at the top | The address in the box is not the robot's, or something else uses port 8030 | Use the robot's address and free port 8030 |
 | No values in Config | The class has no `@Config`, or its fields are not `public static`, or they are `final` | Add `@Config` and make the fields `public static` and not `final` |
+| "Use controller" does nothing, or says the browser does not let it read controllers | The controller was not woken up, or the browser is Firefox | Press a button on the controller first, let go of the sticks once, and use Chrome or Edge |
 | The pose does not move | `robot.update()` is not running, or a manual loop does not call `pose` and `update` | Call `robot.update()`, or `KodiVisualizer.poseFromStart(...)` + `KodiVisualizer.update()` once per loop |
 
 The robot log has lines starting with `KodiVisualizer` for anything it could not do.

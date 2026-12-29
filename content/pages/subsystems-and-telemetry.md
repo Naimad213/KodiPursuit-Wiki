@@ -23,6 +23,8 @@ public final class Intake extends KodiSubsystem {
 }
 ```
 
+This sample is shortened. The real `Intake` sets the power in `compute(dt)` and calls `motor.flush(dt)` in `writeActuators()`.
+
 Register subsystems once with `robot.add(intake)` in `MyRobot`. Each `robot.update()` ticks `Scheduler` at most every 5 ms in three deterministic phases across all subsystems: `readSensors(dt)`, `compute(dt)`, and `writeActuators()`. For pure-JVM unit tests without hardware, use `KodiMotor.detached()`.
 
 ### Power tiers (`MotorTier`)

@@ -25,3 +25,10 @@ Each axis (forward, strafe, rotation) has its own motion profile. Power ramps up
 Nothing in the library sleeps. The follower and the odometry run from timers, and your OpMode loops never call `sleep()`.
 
 **Next steps:** read the [Prerequisites](prerequisites.html) before you start.
+
+## Credits and contact
+
+- The pure-pursuit foundation is adapted from the architecture by Soiu Cristian-Ionut ([@xKristee29](https://github.com/xKristee29)) in [KodiFTC2025-2026](https://github.com/xKristee29/KodiFTC2025-2026).
+- Pedro Pathing inspired the tuning style (one OpMode with a menu of tests that tells you what to change) and the idea of declaring your drivetrain and localizer once as plain constants objects. No Pedro code is used.
+- goBILDA made the Pinpoint odometry computer. The library uses the driver that ships with the FTC SDK.
+- Kodikas Robotics, FTC team #24032: contact@kodikas.site, Instagram team_kodikas, Facebook Kodikas Robotics.

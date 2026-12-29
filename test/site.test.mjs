@@ -9,9 +9,9 @@ const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} is not ${b}`);
 const small = { top: [['a', 'a', 'A', 'A', 'a']], guide: { label: 'G', pages: [['b', 'b', 'B', 'B', 'b']] }, after: [] };
 const from = (files, config = small) => buildContent(config, (f) => files[f]);
 
-test('the real pages build: all 14 exist and every link resolves', () => {
+test('the real pages build: every configured page exists and every link resolves', () => {
   const { pages, problems } = buildContent(cfg);
-  assert.equal(pages.length, 14);
+  assert.equal(pages.length, cfg.top.length + cfg.guide.pages.length + cfg.after.length);
   assert.deepEqual(problems, []);
   assert.deepEqual(pages.map((p) => p.slug).slice(0, 3), ['index', 'prerequisites', 'installation']);
 });

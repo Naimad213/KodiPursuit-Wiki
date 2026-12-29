@@ -77,9 +77,36 @@ You can also initialize, start, and stop OpModes from the bar under the top head
 
 ## Change KodiPursuit's pursuit values
 
-On the planner, place `goTo` waypoints on the field and watch how the pursuit follower drives them, with its lookahead, braking, and tolerances. Change any tuning value, such as `targetR` or `targetT`, and the simulated run updates. You can pull the robot's current pursuit values into the plan or push edited values back to the robot.
+On the planner, place `goTo` waypoints on the field and watch how the pursuit follower drives them, with its lookahead, braking, and tolerances. Change any tuning value, such as `targetR` or `targetT`, and the simulated run updates. Plan values and the robot's values can be copied either way.
 
 The simulation is a port of the follower's own classes. The simulated drive has no inertia, battery sag, or wheel slip, so a real robot lags behind it.
+
+## Drive with a controller from the browser
+
+A game controller on your computer can stand in for gamepad 1 or 2 of the OpMode, in the pit and on the bench. It does not replace the Driver Station or its stop button, so keep the Driver Station within reach. It is not for matches.
+
+1. Lift the robot so its wheels are off the ground until you know what the sticks do.
+2. Pair the controller with the computer by Bluetooth, or plug it in, and press a button on it. Browsers hide a controller until then.
+3. Next to the OpMode buttons choose Gamepad 1 or 2 and press **Use controller**. You turn it on each time. The app never does it by itself.
+4. Let go of the sticks and buttons once. Nothing moves before that, and it is needed again whenever an OpMode is initialized, started or stopped.
+
+The controller turns off when the app's window loses focus, when the controller disconnects, when the connection ends, and when the robot takes more than half a second to answer. After any of these, press **Use controller** again.
+
+- A toggle your robot code remembers, such as an intake that one press turns on, keeps running until you press Stop.
+- Unplug the gamepads at the Driver Station first. One that is active there wins on its own number.
+- Use Chrome or Edge. The robot serves the app over plain `http`, where Firefox turns controllers off.
+
+## Other tabs
+
+- **Tune** loads the tuner's test paths (forward, strafe, turn, square), shows overshoot and drift with the same hints the on-robot tuner prints, and records a run from the robot. To record, send the speeds with `KodiVisualizer.put("rawSpeed", ...)` and `KodiVisualizer.put("filteredSpeed", ...)`, in mm/s.
+- **Geometry** shows how the follower picks the point it steers at.
+- **Telemetry** shows the values you send with `KodiVisualizer.put(...)`.
+
+You can also draw the path your code is following with `KodiVisualizer.path(...)` (field coordinates) or `KodiVisualizer.pathFromStart(...)`.
+
+## Limits
+
+Not in this version: curved paths, other seasons' fields (BIOBUZZ only), other path followers and obstacle checks. OnBot Java classes are not supported, and the layout needs a laptop or tablet.
 
 ## Turn it off for matches
 

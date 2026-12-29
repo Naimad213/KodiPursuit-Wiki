@@ -31,7 +31,7 @@ Next, perform a Gradle sync by pressing "Sync Now" in the blue banner that has a
 
 ## Copy the templates
 
-Lastly, copy these five files from `TeamCode/src/main/java/org/firstinspires/ftc/teamcode/templates/` in the `KodiPursuit` repository into your own TeamCode package, and delete `@Disabled` from the OpModes:
+Lastly, copy these six files from `TeamCode/src/main/java/org/firstinspires/ftc/teamcode/templates/` in the `KodiPursuit` repository into your own TeamCode package, and delete `@Disabled` from the OpModes:
 
 | File | What it is |
 |---|---|
@@ -40,6 +40,7 @@ Lastly, copy these five files from `TeamCode/src/main/java/org/firstinspires/ftc
 | `Intake` | A one-motor intake, used by the sample auto. |
 | `AutoTemplate` | A sample autonomous, one `switch` with one `case` per step. |
 | `TunerTemplate` | The tuner OpMode. |
+| `TeleOpTemplate` | A field-centric TeleOp, see [TeleOp](teleop.html). |
 
 > **Worked when:** the project syncs and `import org.firstinspires.ftc.teamcode.kodi.wrappers.KodiRobot;` resolves.
 

@@ -17,7 +17,7 @@ Bind your gamepads during init before pressing Start (note that `START + A` bind
 
 | # | Test | What to do / what it checks |
 |---|---|---|
-| **1** | **Motor directions** | Spins each wheel one at a time and shows motor current (`A`). Flip `reversed` in `DriveConstants` for any wheel that spins backwards. |
+| **1** | **Motor directions** | Hold **Y / B / X / A** for front-left / front-right / back-left / back-right (0.3 power, so lift the robot). Telemetry shows each motor's power and current in amps. Flip `reversed` in `DriveConstants` for any wheel that spins backwards. With no button held, the sticks drive the robot. |
 | **2** | **Localization check** | Push the robot forward, right, and counter-clockwise by hand. Confirms `+Y` = forward, `+X` = right, and CCW = heading up, and names the fix (`.forwardIsX(...)`, `.encoderDirections(...)`, or `.hubOrientation(...)`). |
 | **3** | **Forward speed** | Drives forward and prints overshoot, cross-track drift, final error, and time, with plain advice (`vV`, `vA`, `vBr`). |
 | **4** | **Strafe speed** | Drives sideways and prints `hV`, `hA`, `hBr` advice. |

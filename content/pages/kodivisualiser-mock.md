@@ -25,7 +25,7 @@ Open a **second** terminal in the same folder and run:
 npm run dev       # the app on localhost:5173
 ```
 
-Open `http://localhost:5173` in your browser. When opened locally, the app starts offline so it does not spam connection errors while you plan paths. Make sure the address box at the top says `localhost:8030` and click **Connect**.
+Open `http://localhost:5173` in your browser. The first time you open it locally, the app starts offline so it does not spam connection errors while you plan paths. Once you have connected, it remembers the address and connects on load. Make sure the address box at the top says `localhost:8030` and click **Connect**.
 
 ## What to try
 
