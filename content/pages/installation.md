@@ -14,7 +14,7 @@ KodiPursuit comes from JitPack. If the `allprojects { repositories { } }` block 
 maven { url = 'https://jitpack.io' }
 ```
 
-To tune `KodiConfig` values live and watch your robot on the field, add [KodiVisualizer](kodivisualiser-constants.html) in `build.dependencies.gradle` (you only need the Gradle repository and dependency below—you do not need to clone the repository):
+To tune `KodiConfig` values live and watch your robot on the field, add [KodiVisualizer](kodivisualiser-constants.html) in `build.dependencies.gradle`. You only need the repository and dependency below. You do not need to clone anything:
 
 ```groovy
 repositories {
