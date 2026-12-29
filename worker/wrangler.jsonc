@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kodipursuit-docs-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    // The automatic log per request can hold request headers, and so the visitor's IP address.
+    "logs": {"enabled": true, "invocation_logs": false}
+  },
+  "vars": {
+    // Comma separated. The first language is the default and has no prefix in the docs URLs.
+    "LANGUAGES": "en,ro",
+    "DOCS_BASE_URL": "https://naimad213.github.io/KodiPursuit-Wiki",
+    "ALLOWED_ORIGINS": "https://kodikas.site,https://www.kodikas.site,https://naimad213.github.io,http://localhost:3000"
+  },
+  // No id: the first `wrangler deploy` creates the namespace and writes its id here.
+  "kv_namespaces": [{"binding": "PRESETS"}],
+  // Requests per IP address, per Cloudflare location. The period is in seconds.
+  "ratelimits": [
+    {"name": "READ_LIMIT", "namespace_id": "21301", "simple": {"limit": 120, "period": 60}},
+    {"name": "WRITE_LIMIT", "namespace_id": "21302", "simple": {"limit": 10, "period": 60}}
+  ]
+}

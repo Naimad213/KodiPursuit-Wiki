@@ -1,20 +1,30 @@
+# Dependencies
 node_modules/
-dist/
-.ssr/
+
+# Production
+build/
+
+# Generated files
+.docusaurus
+.cache-loader
+
+# Misc
+.DS_Store
+.env*
+npm-debug.log*
+
+# Local planning, design and agent files
+.agent/
+.agents/
 .claude/
 .claudex/
 .gemini/
 .impeccable/
-.agents/
-.agent/
-
-# Internal planning, design & agent notes
-plan.md
-PLAN.md
-PLAN-*.md
-DESIGN.md
-PRODUCT.md
-CLAUDE.md
-AGENTS.md
-GEMINI.md
 graphify-out/
+AGENTS.md
+CLAUDE.md
+DESIGN.md
+GEMINI.md
+PLAN*.md
+PRODUCT.md
+plan.md

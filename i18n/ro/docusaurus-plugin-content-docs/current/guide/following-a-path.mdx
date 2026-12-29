@@ -1,0 +1,65 @@
+---
+slug: /following-a-path
+title: Urmărirea unui traseu
+description: "Rulează un traseu KodiPursuit din OpMode-ul tău, vezi cum virează urmăritorul la fiecare 10 ms și întreabă-l ce face."
+keywords: ["algoritm pure pursuit", "punct lookahead", "buclă OpMode"]
+---
+
+import PursuitSim from '@site/src/components/PursuitSim';
+
+După ce un traseu este în coadă, `execute()` îl pornește. OpMode-ul tău rulează apoi în buclă cât timp robotul se deplasează:
+
+```java
+MyRobot bot = new MyRobot(hardwareMap, telemetry);       // builds the robot from your constants
+waitForStart();
+
+bot.follower
+        .goTo(600, 0)
+        .goTo(600, 600, 90)
+        .execute();
+
+while (opModeIsActive() && bot.follower.busy()) {
+    bot.update();                // run the robot and print telemetry at 10 Hz; no sleep() or idle() needed
+}
+bot.shutdown();                  // always last: stops the motors and the odometry timer
+```
+
+:::tip[A mers dacă]
+
+Robotul parcurge forma de L și se oprește în limitele toleranței.
+
+:::
+
+## Ce face robotul la fiecare 10 ms {/* #what-the-robot-does-every-10-ms */}
+
+<PursuitSim controls />
+
+- **Punctul urmărit F.** Robotul R este proiectat pe linia care trece prin waypoint-ul anterior A și ținta B, rezultând P. F se află cu `targetR + targetT * d` mai departe pe segment, unde `d` este distanța de la R la linie. Departe de linie, lookahead-ul este mai lung, ceea ce aduce robotul înapoi mai repede. La mai puțin de `targetR` de B (sau când F ar trece de B), robotul se îndreaptă chiar spre B.
+- **Viteză.** Înainte, lateral și rotație au fiecare propriul profil: puterea crește cu `*A` pe secundă până la cel mult `*V`, iar în interiorul distanței de frânare `*Br` (mm, grade pentru rotație) coboară la zero pe o curbă arctangentă.
+- **Siguranță.** Traseul se încheie și motoarele se opresc la limita `timeoutSec` a unui waypoint, dacă localizarea se pierde sau nu este sănătoasă, la `kill()`, sau imediat cu `NOT_TUNED` când o valoare care trebuie să fie peste 0 este încă 0.
+
+## Întreabă urmăritorul ce face {/* #ask-the-follower-what-it-is-doing */}
+
+| Apel | Răspunde la | Blochează? |
+|---|---|---|
+| `busy()` | Rulează un traseu chiar acum? | nu |
+| `finished()` | Opusul lui `busy()`: nu rulează nimic (terminat, oprit, timp depășit sau niciodată pornit) | nu |
+| `nearTarget(radiusMm)` | Robotul este **pe cale să se oprească** la mai puțin de `radiusMm` de **ultimul** waypoint al traseului? | nu |
+| `status()` | [Starea](./states.md) traseului | nu |
+| `waypointIndex()` | Ce waypoint urmărește (-1 înainte de prima rulare) | nu |
+| `kill()` | Oprește acum traseul și robotul | puțin |
+| `shutdown()` | `kill()` și oprește și timerul odometriei; `robot.shutdown()` îl apelează pentru tine | puțin |
+
+`nearTarget` se uită unde ar ajunge robotul din inerție dacă puterea s-ar tăia acum, deci devine true puțin *înainte* de sosire. Așa poate porni un mecanism mai devreme:
+
+```java
+bot.follower.goTo(400, 0).goTo(900, 500, 90).execute();
+
+while (opModeIsActive() && bot.follower.busy()) {
+    bot.update();
+    if (bot.follower.nearTarget(200)) bot.intake.collect();     // start the intake while still gliding in
+}
+// here status() tells you why it ended: FINISHED is the good one
+```
+
+**Pașii următori:** pune totul cap la cap în [autonomie](./autonomous-usage.md).

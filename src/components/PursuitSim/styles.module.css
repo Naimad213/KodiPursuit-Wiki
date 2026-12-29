@@ -1,0 +1,21 @@
+.sim { margin: 0 0 1.75rem; padding: 1rem; border: 1px solid var(--kodi-line); border-radius: 1rem; background: var(--ifm-background-surface-color); color: var(--ifm-font-color-base); }
+.sim > svg { display: block; width: 100%; height: auto; }
+.sim text { font: 700 64px var(--ifm-font-family-base); fill: var(--ifm-color-primary); }
+.path, .route, .nose { fill: none; }
+.path { stroke: var(--kodi-muted); stroke-width: 6; opacity: .55; }
+.route { stroke: var(--kodi-pink); stroke-width: 7; stroke-dasharray: 4 18; stroke-linecap: round; }
+.waypoint { fill: var(--ifm-heading-color); }
+.distance { stroke: var(--kodi-muted); stroke-width: 5; stroke-dasharray: 12 12; }
+.aim { stroke: var(--kodi-ok); stroke-width: 8; }
+.closest { fill: var(--kodi-muted); }
+.follow { fill: var(--kodi-ok); }
+.robot { fill: var(--kodi-pink); }
+.nose { stroke: #fff; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: .75rem; font-size: .9375rem; }
+.bar p { margin: 0; color: var(--kodi-muted); }
+.bar label { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
+.bar input { width: 8rem; accent-color: var(--kodi-pink); }
+.bar output { min-width: 4.5ch; font: .875rem var(--ifm-font-family-monospace); color: var(--kodi-muted); }
+.play { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--kodi-line); border-radius: 999px; background: none; color: inherit; font: 700 .875rem/1 var(--ifm-font-family-base); cursor: pointer; }
+.play:hover { border-color: var(--kodi-pink); }
+.sim figcaption { max-width: 62ch; margin-top: 1rem; font-size: .9375rem; color: var(--kodi-muted); }

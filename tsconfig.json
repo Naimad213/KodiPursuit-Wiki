@@ -1,0 +1,9 @@
+{
+  "extends": "@docusaurus/tsconfig",
+  "compilerOptions": {
+    "strict": true,
+    "ignoreDeprecations": "6.0",
+    "allowImportingTsExtensions": true
+  },
+  "exclude": ["test", ".docusaurus", "build", "worker", ".agents", ".claude"]
+}

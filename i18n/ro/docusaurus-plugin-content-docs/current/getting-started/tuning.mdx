@@ -1,0 +1,145 @@
+---
+slug: /tuning
+title: Reglează-ți robotul
+sidebar_label: Reglare
+description: "Rulează cele zece teste ale tunerului, pornește de la valori sigure și salvează constantele KodiPursuit în cod."
+keywords: ["reglare FTC", "lookahead", "distanță de frânare", "toleranță"]
+---
+
+import PresetBuilder from '@site/src/components/PresetBuilder';
+
+**Fiecare valoare de urmărire pornește intenționat de la 0** (`hV`, `hA`, `vV`, `vA`, `rV`, `rA`, `targetR`, `targetT`, `toleranceXY`, `toleranceR`). Până când toate zece sunt peste 0, urmăritorul refuză să miște robotul, se oprește imediat cu `NOT_TUNED` și arată pe telemetrie valorile care lipsesc.
+
+## Rulează tunerul {/* #run-the-tuner */}
+
+`TunerTemplate` extinde `KodiTuner` și construiește robotul din `MyRobot.builder(hardwareMap, telemetry)`. Șterge `@Disabled`, alege **Kodi Tuner** pe Driver Station și folosește **Gamepad 1**:
+
+| Control | Acțiune |
+|---|---|
+| `D-pad Up / Down` | Alege un test |
+| `A` | Pornește testul ales |
+| `BACK` | Înapoi la meniu |
+| `START` | Oprire de urgență (oprește traseul, pune toate motoarele pe zero, încheie OpMode-ul) |
+
+Asociază gamepad-urile în timpul init-ului, înainte să apeși Start. În FTC SDK, `START + A` asociază Gamepad 1, deci nu apăsa `START` în timpul rulării decât dacă vrei să oprești.
+
+## Cele zece teste {/* #the-ten-tests */}
+
+| # | Test | Ce faci / ce verifică |
+|---|---|---|
+| **1** | **Sensul motoarelor** | Ține apăsat **Y / B / X / A** pentru față-stânga / față-dreapta / spate-stânga / spate-dreapta (putere 0.3, deci ridică robotul). Telemetria arată puterea și curentul fiecărui motor, în amperi. Schimbă `reversed` în `DriveConstants` pentru orice roată care se învârte invers. Fără niciun buton apăsat, joystick-urile conduc robotul. |
+| **2** | **Verificarea localizării** | Împinge robotul cu mâna înainte, la dreapta și în sens antiorar. Confirmă că `+Y` = înainte, `+X` = dreapta și orientarea crește în sens antiorar, și spune ce să corectezi (`.forwardIsX(...)`, `.encoderDirections(...)` sau `.hubOrientation(...)`). |
+| **3** | **Viteza înainte** | Merge înainte și afișează depășirea, abaterea laterală, eroarea finală și timpul, cu sfaturi clare (`vV`, `vA`, `vBr`). |
+| **4** | **Viteza laterală** | Merge lateral și afișează sfaturi pentru `hV`, `hA`, `hBr`. |
+| **5** | **Orientarea** | Se rotește 90° și afișează sfaturi pentru `rV`, `rA`, `rBr`. |
+| **6** | **Pătrat + orientare** | Prima apăsare parcurge un pătrat de 600 mm și termină rotit cu 90° la stânga; a doua se rotește 90° la dreapta, înapoi la orientarea de start, în același cadran (`targetR`, `targetT`). |
+| **7** | **Calibrarea alunecării** | Rulează din inerție până se oprește și sugerează `glideDecelFwd` și `glideDecelStrafe` (`mm/s^2`). |
+| **8** | **Autoverificare** | Rulează verificări doar în JVM (robotul nu se mișcă). |
+| **9** | **Viteza Kalman** | Afișează în timp real `rawSpeed` față de `filteredSpeed`, ca să poți regla `kalmanQ` și `kalmanR`. |
+| **10** | **Verificarea toleranței** | Se mută 400 mm înainte + 45° și revine la următoarea apăsare, măsurând eroarea finală și timpul de stabilizare după ce robotul s-a oprit (`toleranceXY`, `toleranceR`). |
+
+## Valori de pornire {/* #starter-values */}
+
+Pune valori sigure de pornire în [KodiVisualizer](../kodivisualizer/kodivisualiser-constants.md), la `KodiConfig`, apoi crește-le pe rând:
+
+| Parametru | Pornire | Robot mediu obișnuit | Ce controlează |
+|---|---|---|---|
+| `vV`, `hV`, `rV` | `0.2` | `0.7`, `0.7`, `0.3` | Puterea maximă pe axă `[0..1]` |
+| `vA`, `hA`, `rA` | `0.5` | `1.0`, `1.0`, `0.5` | Rampa de accelerație (`power/s`) |
+| `vBr`, `hBr`, `rBr` | `300`, `300`, `30` | `300`, `300`, `30` | Distanța de frânare arctangentă (`mm`, `deg`) |
+| `targetR`, `targetT` | `250`, `2.0` | `350`, `1.5` | Raza lookahead (`mm`) și câștigul pentru abaterea laterală |
+| `toleranceXY`, `toleranceR` | `30`, `3` | `30`, `3` | Pragul de sosire precisă (`mm`, `deg`) |
+| `timeoutSec` | `0` | `10` | Timp limită pe waypoint (`0` îl dezactivează) |
+| `kalmanQ`, `kalmanR` | `0`, `0` | `0.1`, `1.0` | Zgomotul filtrului de viteză (activ când ambele sunt `> 0`) |
+| `glideDecelFwd`, `glideDecelStrafe` | `0`, `0` | `2000`, `3000` | Decelerația din inerție (`mm/s^2`; `0` = oprirea prezisă este poziția curentă) |
+
+## Salvează valorile în cod {/* #save-your-numbers-in-code */}
+
+Modificările făcute în timp real se pierd când repornește aplicația robotului. Pune valorile finale în `MyRobot.setConstants()` (pe care `MyRobot.builder(...)` îl apelează automat pentru autonomie, TeleOp și tuner), sau ține toate constantele într-o singură clasă `PursuitConstants`:
+
+```java
+package org.firstinspires.ftc.teamcode;
+
+import com.kodivisualizer.Config;
+import org.firstinspires.ftc.teamcode.kodi.utils.KodiConfig;
+
+@Config
+public final class PursuitConstants {
+
+    private PursuitConstants() {}
+
+    // 1. Strafe / Horizontal axis (X: +right)
+    public static double hV  = 0.80;   // Max strafe power [0..1]
+    public static double hA  = 0.80;   // Strafe acceleration ramp (power/s)
+    public static double hBr = 200.0;  // Strafe arctan brake distance (mm)
+
+    // 2. Forward / Vertical axis (Y: +forward)
+    public static double vV  = 0.76;   // Max forward power [0..1]
+    public static double vA  = 0.76;   // Forward acceleration ramp (power/s)
+    public static double vBr = 320.0;  // Forward arctan brake distance (mm)
+
+    // 3. Rotation / Heading axis (Theta: +CCW)
+    public static double rV  = 1.00;   // Max turn power [0..1]
+    public static double rA  = 1.00;   // Turn acceleration ramp (power/s)
+    public static double rBr = 190.0;  // Turn arctan brake distance (deg)
+
+    // 4. Tolerances & Pure Pursuit Lookahead
+    public static double toleranceXY = 35.0;  // Arrival distance threshold (mm)
+    public static double toleranceR  = 5.0;   // Arrival heading threshold (deg)
+    public static double targetR     = 250.0; // Base lookahead & pass-through radius (mm)
+    public static double targetT     = 1.8;   // Cross-track lookahead gain (keep >= 1.5)
+
+    // 5. Safety Timeout
+    public static double timeoutSec  = 6.0;   // Per-waypoint timeout in seconds (0 = disabled)
+
+    // 6. Kalman Velocity Filter (active only when BOTH > 0)
+    public static double kalmanQ = 0.10;      // Process noise (higher = reacts faster)
+    public static double kalmanR = 1.00;      // Measurement noise (higher = smoother)
+
+    // 7. Glide / Coast Prediction (for bot.near(...) early mechanism triggers)
+    public static double glideDecelFwd    = 2000.0; // Forward coast deceleration (mm/s^2; 0 = off)
+    public static double glideDecelStrafe = 3000.0; // Strafe coast deceleration (mm/s^2; 0 = off)
+
+    // 8. Two-Wheel Odometry Scale (leave 0 if using goBILDA Pinpoint)
+    public static double ticksPerMm = 0.0;    // e.g. 19.894 for goBILDA 4-bar 32 mm pod
+
+    public static void apply() {
+        KodiConfig.setPursuitConstants(
+                hV, hA, hBr,
+                vV, vA, vBr,
+                rV, rA, rBr
+        );
+        KodiConfig.setTolerance(toleranceXY, toleranceR, targetR, targetT);
+        KodiConfig.timeoutSec       = timeoutSec;
+        KodiConfig.kalmanQ          = kalmanQ;
+        KodiConfig.kalmanR          = kalmanR;
+        KodiConfig.glideDecelFwd    = glideDecelFwd;
+        KodiConfig.glideDecelStrafe = glideDecelStrafe;
+        if (ticksPerMm > 0) {
+            KodiConfig.TICKS_PER_MM = ticksPerMm;
+        }
+    }
+}
+```
+
+Apoi, în `MyRobot.java`:
+
+```java
+public static void setConstants() {
+    PursuitConstants.apply();
+}
+```
+
+:::note[În timpul reglării]
+
+`KodiConfig` este deja marcat cu `@Config` în KodiVisualizer, iar urmăritorul citește `KodiConfig` la fiecare 10 ms cât rulează un traseu. Pentru că `MyRobot.builder(...)` apelează `setConstants()` de fiecare dată când apeși **Init**, `PursuitConstants.apply()` suprascrie `KodiConfig` la următorul init. Cât reglezi între rulări fără să reinstalezi aplicația, fie modifici **`KodiConfig`** în fila **Config** (și comentezi `PursuitConstants.apply()` până termini), fie modifici **`PursuitConstants`** înainte să apeși **Init**. La final, pune valorile în `PursuitConstants.java`, ca să rămână după repornirea robotului.
+
+:::
+
+## Transformă valorile în cod {/* #share-your-numbers */}
+
+Scrie valorile la care ai ajuns. Codul de mai jos conține câmpurile din `PursuitConstants`, gata de lipit peste cele din clasa ta.
+
+<PresetBuilder />
+
+**Pașii următori:** învață cum să [creezi o poziție](../guide/creating-a-pose.md).

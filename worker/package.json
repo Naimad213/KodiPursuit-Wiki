@@ -1,0 +1,24 @@
+{
+  "name": "kodipursuit-docs-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "dev": "wrangler dev --port 8788",
+    "test": "vitest run",
+    "typecheck": "wrangler types --strict-vars=false && tsc --noEmit",
+    "deploy": "wrangler deploy",
+    "check": "npm run typecheck && npm test && wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "hono": "^5.0.6"
+  },
+  "devDependencies": {
+    "typescript": "~6.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

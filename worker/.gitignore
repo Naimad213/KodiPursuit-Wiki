@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars*
+# Written by `wrangler types` on every typecheck.
+worker-configuration.d.ts

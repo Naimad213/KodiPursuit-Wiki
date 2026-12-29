@@ -1,0 +1,26 @@
+{
+  "title": {
+    "message": "KodiPursuit",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Kodikas Robotics",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Guide": {
+    "message": "Ghid",
+    "description": "Navbar item with label Guide"
+  },
+  "item.label.KodiVisualizer": {
+    "message": "KodiVisualizer",
+    "description": "Navbar item with label KodiVisualizer"
+  },
+  "item.label.Troubleshooting": {
+    "message": "Depanare",
+    "description": "Navbar item with label Troubleshooting"
+  },
+  "item.label.KodiPursuit on GitHub": {
+    "message": "KodiPursuit pe GitHub",
+    "description": "Navbar item with label KodiPursuit on GitHub"
+  }
+}

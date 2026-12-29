@@ -1,0 +1,18 @@
+{
+  "version.label": {
+    "message": "Următoarea",
+    "description": "The label for version current"
+  },
+  "sidebar.docs.category.Getting started": {
+    "message": "Primii pași",
+    "description": "The label for category 'Getting started' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Guide": {
+    "message": "Ghid",
+    "description": "The label for category 'Guide' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.KodiVisualizer": {
+    "message": "KodiVisualizer",
+    "description": "The label for category 'KodiVisualizer' in sidebar 'docs'"
+  }
+}
