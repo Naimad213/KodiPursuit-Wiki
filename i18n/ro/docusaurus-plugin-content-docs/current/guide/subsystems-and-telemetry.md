@@ -33,7 +33,7 @@ public final class Intake extends KodiSubsystem {
 
 Acest exemplu este prescurtat. `Intake`-ul real setează puterea în `compute(dt)` și apelează `motor.flush(dt)` în `writeActuators()`.
 
-Înregistrează subsistemele o singură dată cu `robot.add(intake)` în `MyRobot`. Fiecare `robot.update()` rulează `Scheduler` cel mult o dată la 5 ms, în trei faze cu ordine fixă pentru toate subsistemele: `readSensors(dt)`, `compute(dt)` și `writeActuators()`. Pentru teste unitare doar în JVM, fără hardware, folosește `KodiMotor.detached()`.
+Înregistrează subsistemele o singură dată cu `robot.add(intake)` în `MyRobot`. Fiecare `robot.update()` rulează `Scheduler` cel mult o dată la 5 ms, în trei faze cu ordine fixă pentru toate subsistemele: `readSensors(dt)`, `compute(dt)` și `writeActuators()`. Dacă un subsistem aruncă o eroare, celelalte rulează mai departe, iar eroarea apare pe telemetrie ca `Subsystem errors: ...`. Pentru teste unitare doar în JVM, fără hardware, folosește `KodiMotor.detached()`.
 
 ### Niveluri de putere (`MotorTier`) {/* #power-tiers-motortier */}
 
@@ -47,15 +47,18 @@ Acest exemplu este prescurtat. `Intake`-ul real setează puterea în `compute(dt
 
 ## Telemetrie la 10 Hz {/* #telemetry-at-10-hz */}
 
-`robot.update()` limitează telemetria la `10 Hz` (`100 ms`), fără nicio alocare de memorie pe ciclu:
+Telemetria de pe Driver Station este lentă, așa că `bot.update()` nu trimite nimic și ține bucla rapidă. Când o vrei, pentru testare sau depanare, apelează `bot.updateWithTelemetry()` sau dă propriile linii lui `bot.update(myLines)`. În ambele cazuri se trimite de cel mult 10 ori pe secundă:
 
 ```java
-robot.update();
-if (!robot.telemetryDue()) return;
-robot.printTelemetry();
-robot.addDouble("Intake", power, 2);
-robot.addPose("Pose", p.x, p.y, p.theta);
-robot.sendTelemetry();
+Runnable myLines = () -> {                       // make it once, before the loop
+    bot.robot.addInt("Pieces", 3);
+    bot.robot.addDouble("Speed (mm/s)", bot.robot.speed(), 0);   // value, number of decimals
+    bot.robot.addData("Intake", bot.intake.getPower());
+};
+
+while (opModeIsActive()) {
+    bot.update(myLines);                         // runs myLines only when a 100 ms frame is due
+}
 ```
 
 În `initLoop()`, `robot.initLoop()` afișează la 10 Hz starea localizării, câmpurile `NOT TUNED` și problemele de configurare.

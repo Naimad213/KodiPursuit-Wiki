@@ -79,6 +79,8 @@ Dacă folosești alt urmăritor, cu coordonate de teren, apelează în schimb `K
 3. Modifică o valoare. Apare ca salvată doar după ce robotul o confirmă.
 4. Codul tău citește noua valoare data viitoare când folosește câmpul.
 
+Robotul uită modificările făcute în timp real când repornește. Cardul **Your values** din fila **Config** păstrează în browser fiecare valoare schimbată și o scrie ca Java. Apasă **Copy code** și lipește codul în `setConstants()`.
+
 Schimbă valorile din interiorul obiectelor de configurare, nu înlocui obiectele cât rulează un OpMode. O modificare care ajunge la un obiect înlocuit este raportată ca eșuată.
 
 Poți și să inițializezi, să pornești și să oprești OpMode-uri din bara de sub antet, să comuți între tema luminoasă și cea întunecată (tema întunecată inversează plăcile terenului și păstrează culorile alianțelor) și să oglindești un traseu planificat pentru cealaltă alianță sau cealaltă jumătate de teren cu un singur clic.

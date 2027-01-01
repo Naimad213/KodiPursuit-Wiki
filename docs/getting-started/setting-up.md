@@ -53,6 +53,7 @@ public static TwoWheelConstants twoWheelConstants = new TwoWheelConstants()
         .podOffsets(0, -120);                   // pod offsets in mm, see below
 
 public static KodiRobot.Builder builder(HardwareMap hardwareMap, Telemetry telemetry) {
+    setConstants();                             // your tuned numbers, see Tuning
     return new KodiRobot.Builder(hardwareMap, telemetry)
             .drive(driveConstants)
             .localizer(pinpointConstants);      // or .localizer(twoWheelConstants)

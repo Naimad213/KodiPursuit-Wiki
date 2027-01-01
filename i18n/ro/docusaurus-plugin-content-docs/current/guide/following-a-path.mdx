@@ -13,13 +13,13 @@ După ce un traseu este în coadă, `execute()` îl pornește. OpMode-ul tău ru
 MyRobot bot = new MyRobot(hardwareMap, telemetry);       // builds the robot from your constants
 waitForStart();
 
-bot.follower
+bot.kodiPursuit
         .goTo(600, 0)
         .goTo(600, 600, 90)
         .execute();
 
-while (opModeIsActive() && bot.follower.busy()) {
-    bot.update();                // run the robot and print telemetry at 10 Hz; no sleep() or idle() needed
+while (opModeIsActive() && bot.kodiPursuit.busy()) {
+    bot.update();                // run the robot and the subsystems; no sleep() or idle() needed
 }
 bot.shutdown();                  // always last: stops the motors and the odometry timer
 ```
@@ -36,7 +36,7 @@ Robotul parcurge forma de L și se oprește în limitele toleranței.
 
 - **Punctul urmărit F.** Robotul R este proiectat pe linia care trece prin waypoint-ul anterior A și ținta B, rezultând P. F se află cu `targetR + targetT * d` mai departe pe segment, unde `d` este distanța de la R la linie. Departe de linie, lookahead-ul este mai lung, ceea ce aduce robotul înapoi mai repede. La mai puțin de `targetR` de B (sau când F ar trece de B), robotul se îndreaptă chiar spre B.
 - **Viteză.** Înainte, lateral și rotație au fiecare propriul profil: puterea crește cu `*A` pe secundă până la cel mult `*V`, iar în interiorul distanței de frânare `*Br` (mm, grade pentru rotație) coboară la zero pe o curbă arctangentă.
-- **Siguranță.** Traseul se încheie și motoarele se opresc la limita `timeoutSec` a unui waypoint, dacă localizarea se pierde sau nu este sănătoasă, la `kill()`, sau imediat cu `NOT_TUNED` când o valoare care trebuie să fie peste 0 este încă 0.
+- **Siguranță.** Traseul se încheie și motoarele se opresc la limita `timeoutSec` a unui waypoint, dacă localizarea se pierde (contează și o poziție mai veche de aproximativ 250 ms), la `kill()`, sau imediat cu `NOT_TUNED` când o valoare care trebuie să fie peste 0 este încă 0.
 
 ## Întreabă urmăritorul ce face {/* #ask-the-follower-what-it-is-doing */}
 
@@ -53,11 +53,11 @@ Robotul parcurge forma de L și se oprește în limitele toleranței.
 `nearTarget` se uită unde ar ajunge robotul din inerție dacă puterea s-ar tăia acum, deci devine true puțin *înainte* de sosire. Așa poate porni un mecanism mai devreme:
 
 ```java
-bot.follower.goTo(400, 0).goTo(900, 500, 90).execute();
+bot.kodiPursuit.goTo(400, 0).goTo(900, 500, 90).execute();
 
-while (opModeIsActive() && bot.follower.busy()) {
+while (opModeIsActive() && bot.kodiPursuit.busy()) {
     bot.update();
-    if (bot.follower.nearTarget(200)) bot.intake.collect();     // start the intake while still gliding in
+    if (bot.kodiPursuit.nearTarget(200)) bot.intake.collect();     // start the intake while still gliding in
 }
 // here status() tells you why it ended: FINISHED is the good one
 ```

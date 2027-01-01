@@ -10,14 +10,14 @@ A path has three phases, and each call belongs to exactly one of them.
 
 ## Queue, start, follow {/* #queue-start-follow */}
 
-1. **Queue.** `goTo(...)` adds a waypoint to a list and returns the *same* follower, so `follower.goTo(1, 2).goTo(3, 4)` is just `follower.goTo(1, 2); follower.goTo(3, 4);` on one line. Nothing moves yet. A waypoint with a non-finite x or y (NaN or infinity) is ignored.
+1. **Queue.** `goTo(...)` adds a waypoint to a list and returns the *same* `KodiPursuit`, so `kodiPursuit.goTo(1, 2).goTo(3, 4)` is just `kodiPursuit.goTo(1, 2); kodiPursuit.goTo(3, 4);` on one line. Nothing moves yet. A waypoint with a non-finite x or y (NaN or infinity) is ignored.
 2. **Start.** `execute()` takes the whole list, **empties it** (so the next chain starts clean) and starts the run. It returns at once. If a path is already running, `execute()` does nothing and the points you queued are dropped: wait for `finished()` first, or call `kill()`.
 3. **Follow.** Every 10 ms a timer reads the robot's position, picks a point ahead on the path, turns the error into motor power and checks whether the waypoint was reached. Your OpMode keeps running meanwhile.
 
 ## Chain two waypoints {/* #chain-two-waypoints */}
 
 ```java
-bot.follower
+bot.kodiPursuit
         .goTo(600, 0)            // queue: go to x = 600 mm, y = 0, keep the heading
         .goTo(600, 600, 90)      // queue: then to (600, 600) and finish facing 90 degrees
         .execute();              // start; returns immediately, the robot drives from a timer

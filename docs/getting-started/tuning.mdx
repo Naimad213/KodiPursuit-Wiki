@@ -29,14 +29,22 @@ Bind your gamepads during init before pressing Start (note that `START + A` bind
 |---|---|---|
 | **1** | **Motor directions** | Hold **Y / B / X / A** for front-left / front-right / back-left / back-right (0.3 power, so lift the robot). Telemetry shows each motor's power and current in amps. Flip `reversed` in `DriveConstants` for any wheel that spins backwards. With no button held, the sticks drive the robot. |
 | **2** | **Localization check** | Push the robot forward, right, and counter-clockwise by hand. Confirms `+Y` = forward, `+X` = right, and CCW = heading up, and names the fix (`.forwardIsX(...)`, `.encoderDirections(...)`, or `.hubOrientation(...)`). |
-| **3** | **Forward speed** | Drives forward and prints overshoot, cross-track drift, final error, and time, with plain advice (`vV`, `vA`, `vBr`). |
-| **4** | **Strafe speed** | Drives sideways and prints `hV`, `hA`, `hBr` advice. |
-| **5** | **Heading** | Turns 90° and prints `rV`, `rA`, `rBr` advice. |
-| **6** | **Square + heading** | Press 1 drives a 600 mm square finishing turned 90° left; Press 2 turns 90° right back to your starting heading in the same quadrant (`targetR`, `targetT`). |
-| **7** | **Glide calibration** | Coasts to a stop and suggests `glideDecelFwd` and `glideDecelStrafe` (`mm/s^2`). |
-| **8** | **Self-check** | Runs pure-JVM sanity checks (no robot movement). |
+| **3** | **Forward speed** | The first A fixes a 1000 mm line from where the robot is, forward from how it faced at Init. Each A drives to the far end of that line. Prints overshoot, cross-track drift, final error and time, with plain advice (`vV`, `vA`, `vBr`). |
+| **4** | **Strafe speed** | The same, with a line to the right. Prints `hV`, `hA`, `hBr` advice. |
+| **5** | **Heading** | Each A turns 90° in place: left the first time, right the next, and so on. Prints `rV`, `rA`, `rBr` advice. |
+| **6** | **Square + heading** | The first A saves the spot. Each A drives a 600 mm square from it, turns to 90° and turns back to 0, so the robot ends where it began (`targetR`, `targetT`). Also warns if the 90° turn overshoots. |
+| **7** | **Glide calibration** | Needs about 1.5 m free. Each A drives, cuts the power and measures the coast: forward, backward, right, left. Suggests `glideDecelFwd` and `glideDecelStrafe` (`mm/s^2`). |
+| **8** | **Self-check** | Checks the battery, odometry, motors and subsystem order. The robot does not move. |
 | **9** | **Kalman velocity** | Streams live `rawSpeed` vs `filteredSpeed` so you can tune `kalmanQ` and `kalmanR`. |
 | **10** | **Tolerance check** | Hops 400 mm forward + 45° and returns on the next press, measuring final error and settle time once the robot stops (`toleranceXY`, `toleranceR`). |
+
+To run a test again, press **A** again. You do not have to carry the robot back. **BACK** makes tests 3, 4, 6 and 10 forget their saved places. If localization is lost and does not come back, press BACK, then STOP, and restart the OpMode.
+
+:::tip[Worked when]
+
+Test 8 shows every line passing.
+
+:::
 
 ## Starter values {/* #starter-values */}
 
@@ -115,9 +123,7 @@ public final class PursuitConstants {
         KodiConfig.kalmanR          = kalmanR;
         KodiConfig.glideDecelFwd    = glideDecelFwd;
         KodiConfig.glideDecelStrafe = glideDecelStrafe;
-        if (ticksPerMm > 0) {
-            KodiConfig.TICKS_PER_MM = ticksPerMm;
-        }
+        KodiConfig.setTicksPerMm(ticksPerMm);   // ignores 0 and below
     }
 }
 ```
@@ -135,6 +141,14 @@ public static void setConstants() {
 `KodiConfig` is already marked with `@Config` in KodiVisualizer, and the follower reads `KodiConfig` every 10 ms while a path runs. Because `MyRobot.builder(...)` calls `setConstants()` every time you press **Init**, `PursuitConstants.apply()` overwrites `KodiConfig` at the next init. While tuning live between runs without redeploying, either edit **`KodiConfig`** in the **Config** tab (and comment out `PursuitConstants.apply()` until you finish tuning) or edit **`PursuitConstants`** before pressing **Init**, then paste your final numbers into `PursuitConstants.java` so they survive robot restarts.
 
 :::
+
+## Check that the numbers hold {/* #check-that-the-numbers-hold */}
+
+Do this once your constants look stable:
+
+1. Put them in `setConstants()` and redeploy, because live edits are lost when the robot restarts.
+2. Run each driving test (3 to 7 and 10) at least 5 times. One good run may only work at the battery level you have right now.
+3. Swap in a fully charged battery and run the same tests again. This keeps the values close to how the robot behaves in a match.
 
 ## Turn your numbers into code {/* #share-your-numbers */}
 

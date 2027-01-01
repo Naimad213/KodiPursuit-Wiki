@@ -79,6 +79,8 @@ If you use a different follower with field coordinates, call `KodiVisualizer.pos
 3. Edit a value. It shows as saved only after the robot confirms it.
 4. Your code reads the new value the next time it uses the field.
 
+The robot forgets live edits when it restarts. The **Your values** card in the **Config** tab keeps every changed value in your browser and writes it as Java. Press **Copy code** and paste it into `setConstants()`.
+
 Change values inside your config objects rather than replacing the objects while an OpMode runs. An edit that lands on a replaced object is reported as failed.
 
 You can also initialize, start, and stop OpModes from the bar under the top header, toggle light and dark themes (dark mode inverts the field tiles while keeping alliance colours), and mirror a planned path to the other alliance or other half of the field with one click.

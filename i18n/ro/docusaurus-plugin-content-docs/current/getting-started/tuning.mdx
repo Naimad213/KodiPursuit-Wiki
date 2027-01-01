@@ -29,14 +29,22 @@ Asociază gamepad-urile în timpul init-ului, înainte să apeși Start. În FTC
 |---|---|---|
 | **1** | **Sensul motoarelor** | Ține apăsat **Y / B / X / A** pentru față-stânga / față-dreapta / spate-stânga / spate-dreapta (putere 0.3, deci ridică robotul). Telemetria arată puterea și curentul fiecărui motor, în amperi. Schimbă `reversed` în `DriveConstants` pentru orice roată care se învârte invers. Fără niciun buton apăsat, joystick-urile conduc robotul. |
 | **2** | **Verificarea localizării** | Împinge robotul cu mâna înainte, la dreapta și în sens antiorar. Confirmă că `+Y` = înainte, `+X` = dreapta și orientarea crește în sens antiorar, și spune ce să corectezi (`.forwardIsX(...)`, `.encoderDirections(...)` sau `.hubOrientation(...)`). |
-| **3** | **Viteza înainte** | Merge înainte și afișează depășirea, abaterea laterală, eroarea finală și timpul, cu sfaturi clare (`vV`, `vA`, `vBr`). |
-| **4** | **Viteza laterală** | Merge lateral și afișează sfaturi pentru `hV`, `hA`, `hBr`. |
-| **5** | **Orientarea** | Se rotește 90° și afișează sfaturi pentru `rV`, `rA`, `rBr`. |
-| **6** | **Pătrat + orientare** | Prima apăsare parcurge un pătrat de 600 mm și termină rotit cu 90° la stânga; a doua se rotește 90° la dreapta, înapoi la orientarea de start, în același cadran (`targetR`, `targetT`). |
-| **7** | **Calibrarea alunecării** | Rulează din inerție până se oprește și sugerează `glideDecelFwd` și `glideDecelStrafe` (`mm/s^2`). |
-| **8** | **Autoverificare** | Rulează verificări doar în JVM (robotul nu se mișcă). |
+| **3** | **Viteza înainte** | Primul A fixează o linie de 1000 mm din locul robotului, înainte față de direcția de la Init. Fiecare A conduce robotul la capătul mai îndepărtat. Afișează depășirea, abaterea laterală, eroarea finală și timpul, cu sfaturi clare (`vV`, `vA`, `vBr`). |
+| **4** | **Viteza laterală** | La fel, cu o linie spre dreapta. Afișează sfaturi pentru `hV`, `hA`, `hBr`. |
+| **5** | **Orientarea** | Fiecare A rotește robotul cu 90° pe loc: întâi la stânga, apoi la dreapta și tot așa. Afișează sfaturi pentru `rV`, `rA`, `rBr`. |
+| **6** | **Pătrat + orientare** | Primul A salvează locul. Fiecare A parcurge de acolo un pătrat de 600 mm, se rotește la 90° și înapoi la 0, deci robotul termină unde a început (`targetR`, `targetT`). Te avertizează și dacă rotirea de 90° depășește ținta. |
+| **7** | **Calibrarea alunecării** | Are nevoie de aproximativ 1.5 m liberi. Fiecare A pornește robotul, taie puterea și măsoară alunecarea: înainte, înapoi, dreapta, stânga. Sugerează `glideDecelFwd` și `glideDecelStrafe` (`mm/s^2`). |
+| **8** | **Autoverificare** | Verifică bateria, odometria, motoarele și ordinea subsistemelor. Robotul nu se mișcă. |
 | **9** | **Viteza Kalman** | Afișează în timp real `rawSpeed` față de `filteredSpeed`, ca să poți regla `kalmanQ` și `kalmanR`. |
 | **10** | **Verificarea toleranței** | Se mută 400 mm înainte + 45° și revine la următoarea apăsare, măsurând eroarea finală și timpul de stabilizare după ce robotul s-a oprit (`toleranceXY`, `toleranceR`). |
+
+Ca să rulezi din nou un test, apasă iar **A**. Nu trebuie să cari robotul înapoi. **BACK** face testele 3, 4, 6 și 10 să uite locurile salvate. Dacă localizarea se pierde și nu revine, apasă BACK, apoi STOP și repornește OpMode-ul.
+
+:::tip[A mers dacă]
+
+Testul 8 arată toate liniile ca trecute.
+
+:::
 
 ## Valori de pornire {/* #starter-values */}
 
@@ -115,9 +123,7 @@ public final class PursuitConstants {
         KodiConfig.kalmanR          = kalmanR;
         KodiConfig.glideDecelFwd    = glideDecelFwd;
         KodiConfig.glideDecelStrafe = glideDecelStrafe;
-        if (ticksPerMm > 0) {
-            KodiConfig.TICKS_PER_MM = ticksPerMm;
-        }
+        KodiConfig.setTicksPerMm(ticksPerMm);   // ignores 0 and below
     }
 }
 ```
@@ -135,6 +141,14 @@ public static void setConstants() {
 `KodiConfig` este deja marcat cu `@Config` în KodiVisualizer, iar urmăritorul citește `KodiConfig` la fiecare 10 ms cât rulează un traseu. Pentru că `MyRobot.builder(...)` apelează `setConstants()` de fiecare dată când apeși **Init**, `PursuitConstants.apply()` suprascrie `KodiConfig` la următorul init. Cât reglezi între rulări fără să reinstalezi aplicația, fie modifici **`KodiConfig`** în fila **Config** (și comentezi `PursuitConstants.apply()` până termini), fie modifici **`PursuitConstants`** înainte să apeși **Init**. La final, pune valorile în `PursuitConstants.java`, ca să rămână după repornirea robotului.
 
 :::
+
+## Verifică dacă valorile rezistă {/* #check-that-the-numbers-hold */}
+
+Fă asta când constantele par stabile:
+
+1. Pune-le în `setConstants()` și reinstalează aplicația, pentru că modificările în timp real se pierd la repornirea robotului.
+2. Rulează fiecare test cu mișcare (3 până la 7 și 10) de cel puțin 5 ori. O rulare bună poate merge doar la nivelul de baterie de acum.
+3. Pune o baterie complet încărcată și rulează din nou aceleași teste. Așa valorile rămân aproape de comportamentul din meci.
 
 ## Transformă valorile în cod {/* #share-your-numbers */}
 

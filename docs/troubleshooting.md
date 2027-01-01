@@ -24,6 +24,10 @@ Find what you see in the left column. The middle column says why, and the right 
 | Path ends `TIMED_OUT` | A waypoint took longer than `timeoutSec`, or the tolerance is too tight | Raise `timeoutSec` or `toleranceXY` |
 | `Subsystem id N is already used by ...` | Two subsystems share an id | Give each its own id from 0 to 15 (lower runs first) |
 | Predicted stop jumps around | Raw velocity is noisy | Set `kalmanQ` and `kalmanR` above 0 (try 0.1 and 1), then check tuner test 9 |
+| `cannot find symbol ... follower` after an update | `follower` was renamed after 2.2.0 | Use `bot.kodiPursuit` and `robot.kodiPursuit()` |
+| Telemetry went quiet after an update | `bot.update()` no longer sends telemetry | Use `bot.updateWithTelemetry()` or `bot.update(myLines)` |
+| Path ends `LOCALIZATION_LOST` | The position could not be read, or no new one arrived for about 250 ms | Check the Pinpoint or encoder wiring and run tuner test 2. Restart the OpMode if it does not come back |
+| `Subsystem errors: ...` on telemetry | One of your subsystems threw an error | Read the last error in the message and fix that subsystem |
 | The tuner ended with `KodiTuner EMERGENCY STOP` | START was pressed (or START + A while binding a gamepad) | Bind gamepads during init, then re-run the OpMode |
 
 ## KodiVisualizer {/* #kodivisualizer */}
@@ -35,6 +39,8 @@ Find what you see in the left column. The middle column says why, and the right 
 | "Reconnecting" at the top | The address in the box is not the robot's, or something else uses port 8030 | Use the robot's address and free port 8030 |
 | No values in Config | The class has no `@Config`, or its fields are not `public static`, or they are `final` | Add `@Config` and make the fields `public static` and not `final` |
 | "Use controller" does nothing, or says the browser does not let it read controllers | The controller was not woken up, or the browser is Firefox | Press a button on the controller first, let go of the sticks once, and use Chrome or Edge |
+| No OpMode bar, in 2.1.0 or older | Two `@Utility` OpModes in SDK 12 hide it | Update KodiVisualizer, or add `@Disabled` to both |
+| The controller is "not in use" | A Driver Station controller holds that gamepad | Unplug it there, or use the other gamepad number |
 | The pose does not move | `robot.update()` is not running, or a manual loop does not call `pose` and `update` | Call `robot.update()`, or `KodiVisualizer.poseFromStart(...)` + `KodiVisualizer.update()` once per loop |
 
 The robot log has lines starting with `KodiVisualizer` for anything it could not do.

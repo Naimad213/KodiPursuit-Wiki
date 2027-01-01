@@ -33,4 +33,20 @@ bot.robot.driveFieldCentric(x, y, turn);
 
 Nu face nimic cât rulează un traseu.
 
+## Testează întoarcerea la start {/* #test-the-drive-back */}
+
+Verifică asta înainte să te bazezi pe butonul A. Folosește valori de urmărire reglate și eliberează terenul, pentru că robotul se întoarce fără să ocolească nimic.
+
+1. Marchează pe podea, cu bandă, poziția și direcția robotului, apoi apasă Init și play. Acel loc este (0, 0), cu orientarea 0.
+2. Condu robotul în altă parte, lasă joystick-urile libere și apasă A.
+3. Așteaptă până când `Auto driving` este false, apoi compară robotul cu marcajul.
+4. Repetă de 5 ori din acea poziție, apoi din alte câteva.
+
+| Ce vezi | Ce ajustezi |
+|---|---|
+| Telemetria arată aproape `0, 0, 0`, dar robotul nu este pe marcaj | Citirea poziției este greșită. Rulează testul 2 din tuner, apoi verifică decalajele roților, iar la două roți și `TICKS_PER_MM`. |
+| Trece de start sau se întoarce spre el | Crește `vBr` / `hBr` (`rBr` pentru orientare) sau scade `vV` / `hV` (`rV`). |
+| Se termină cu `FINISHED`, dar nu destul de aproape | Scade `toleranceXY` / `toleranceR`, apoi verifică-le cu testul 10 din tuner. |
+| Se termină cu `TIMED_OUT` | Crește `timeoutSec` sau `toleranceXY` / `toleranceR`. |
+
 **Pașii următori:** citește despre [stările KodiPursuit](./states.md) în care se poate termina un traseu.

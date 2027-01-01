@@ -24,6 +24,10 @@ Găsește în coloana din stânga ce vezi. Coloana din mijloc spune de ce, iar c
 | Traseul se termină cu `TIMED_OUT` | Un waypoint a durat mai mult decât `timeoutSec`, sau toleranța este prea strânsă | Crește `timeoutSec` sau `toleranceXY` |
 | `Subsystem id N is already used by ...` | Două subsisteme au același id | Dă fiecăruia propriul id de la 0 la 15 (cel mai mic rulează primul) |
 | Oprirea prezisă sare | Viteza brută este zgomotoasă | Setează `kalmanQ` și `kalmanR` peste 0 (încearcă 0.1 și 1), apoi verifică testul 9 din tuner |
+| `cannot find symbol ... follower` după o actualizare | `follower` a fost redenumit după 2.2.0 | Folosește `bot.kodiPursuit` și `robot.kodiPursuit()` |
+| Telemetria a dispărut după o actualizare | `bot.update()` nu mai trimite telemetrie | Folosește `bot.updateWithTelemetry()` sau `bot.update(myLines)` |
+| Traseul se termină cu `LOCALIZATION_LOST` | Poziția nu a putut fi citită sau nu a venit una nouă timp de aproximativ 250 ms | Verifică firele Pinpoint-ului sau ale encoderelor și rulează testul 2 din tuner. Repornește OpMode-ul dacă nu revine |
+| `Subsystem errors: ...` pe telemetrie | Unul dintre subsistemele tale a aruncat o eroare | Citește ultima eroare din mesaj și repară acel subsistem |
 | Tunerul s-a oprit cu `KodiTuner EMERGENCY STOP` | A fost apăsat START (sau START + A la asocierea unui gamepad) | Asociază gamepad-urile în timpul init-ului, apoi rulează din nou OpMode-ul |
 
 ## KodiVisualizer {/* #kodivisualizer */}
@@ -35,6 +39,8 @@ Găsește în coloana din stânga ce vezi. Coloana din mijloc spune de ce, iar c
 | „Reconnecting” în partea de sus | Adresa din casetă nu este a robotului, sau altceva folosește portul 8030 | Folosește adresa robotului și eliberează portul 8030 |
 | Nicio valoare în Config | Clasa nu are `@Config`, sau câmpurile nu sunt `public static`, sau sunt `final` | Adaugă `@Config` și fă câmpurile `public static`, fără `final` |
 | „Use controller” nu face nimic, sau spune că browserul nu îl lasă să citească controlere | Controlerul nu a fost trezit, sau browserul este Firefox | Apasă întâi un buton pe controler, lasă o dată joystick-urile libere și folosește Chrome sau Edge |
+| Nu apare bara de OpMode-uri, în 2.1.0 sau mai vechi | Două OpMode-uri `@Utility` din SDK 12 o ascund | Actualizează KodiVisualizer sau adaugă `@Disabled` la amândouă |
+| Controlerul este „not in use” | Un controler de la Driver Station ține acel gamepad | Deconectează-l de acolo sau folosește celălalt număr de gamepad |
 | Poziția nu se mișcă | `robot.update()` nu rulează, sau o buclă manuală nu apelează `pose` și `update` | Apelează `robot.update()`, sau `KodiVisualizer.poseFromStart(...)` + `KodiVisualizer.update()` o dată pe buclă |
 
 Jurnalul robotului are linii care încep cu `KodiVisualizer` pentru orice nu a putut face.

@@ -33,7 +33,7 @@ public final class Intake extends KodiSubsystem {
 
 This sample is shortened. The real `Intake` sets the power in `compute(dt)` and calls `motor.flush(dt)` in `writeActuators()`.
 
-Register subsystems once with `robot.add(intake)` in `MyRobot`. Each `robot.update()` ticks `Scheduler` at most every 5 ms in three deterministic phases across all subsystems: `readSensors(dt)`, `compute(dt)`, and `writeActuators()`. For pure-JVM unit tests without hardware, use `KodiMotor.detached()`.
+Register subsystems once with `robot.add(intake)` in `MyRobot`. Each `robot.update()` ticks `Scheduler` at most every 5 ms in three deterministic phases across all subsystems: `readSensors(dt)`, `compute(dt)`, and `writeActuators()`. If a subsystem throws, the rest keep running, and the error shows on telemetry as `Subsystem errors: ...`. For pure-JVM unit tests without hardware, use `KodiMotor.detached()`.
 
 ### Power tiers (`MotorTier`) {/* #power-tiers-motortier */}
 
@@ -47,15 +47,18 @@ Register subsystems once with `robot.add(intake)` in `MyRobot`. Each `robot.upda
 
 ## Telemetry at 10 Hz {/* #telemetry-at-10-hz */}
 
-`robot.update()` gates telemetry to `10 Hz` (`100 ms`) with zero allocations per tick:
+Driver Station telemetry is slow, so `bot.update()` sends none and keeps the loop fast. When you want it, for testing or debugging, call `bot.updateWithTelemetry()`, or pass your own lines to `bot.update(myLines)`. Either way it goes out at most 10 times a second:
 
 ```java
-robot.update();
-if (!robot.telemetryDue()) return;
-robot.printTelemetry();
-robot.addDouble("Intake", power, 2);
-robot.addPose("Pose", p.x, p.y, p.theta);
-robot.sendTelemetry();
+Runnable myLines = () -> {                       // make it once, before the loop
+    bot.robot.addInt("Pieces", 3);
+    bot.robot.addDouble("Speed (mm/s)", bot.robot.speed(), 0);   // value, number of decimals
+    bot.robot.addData("Intake", bot.intake.getPower());
+};
+
+while (opModeIsActive()) {
+    bot.update(myLines);                         // runs myLines only when a 100 ms frame is due
+}
 ```
 
 In `initLoop()`, `robot.initLoop()` prints localization status, any `NOT TUNED` fields, and setup problems at 10 Hz.

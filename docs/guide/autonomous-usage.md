@@ -16,29 +16,50 @@ try {
     }
 
     Step step = Step.GO_TO_PICKUP;
-    if (opModeIsActive()) bot.follower.goTo(600, 600, 90).execute(); // start driving; returns at once
+    if (opModeIsActive()) bot.kodiPursuit.goTo(600, 600, 90).execute(); // start driving; returns at once
 
     while (opModeIsActive() && step != Step.DONE) {
-        bot.update();                                               // run the robot, print at 10 Hz
+        bot.update();                                               // run the robot and the subsystems
 
-        if (bot.follower.status() == PathStatus.NOT_TUNED) continue;
+        if (bot.kodiPursuit.status() == PathStatus.NOT_TUNED) continue;
 
         switch (step) {
             case GO_TO_PICKUP:
                 if (bot.near(600, 600, 150)) bot.intake.collect();  // still gliding in
-                if (bot.follower.finished()) { timer.reset(); step = Step.WAIT_FOR_PIECE; }
+                if (bot.kodiPursuit.finished()) {
+                    PathStatus st = bot.kodiPursuit.status();
+                    if (st == PathStatus.NOT_TUNED) break;
+                    if (st != PathStatus.FINISHED) {                 // timed out, lost or killed
+                        bot.intake.stop();
+                        step = Step.DONE;
+                        break;
+                    }
+                    timer.reset();
+                    step = Step.WAIT_FOR_PIECE;
+                }
                 break;
 
             case WAIT_FOR_PIECE:
                 if (timer.seconds() > 1.5) {
                     bot.intake.stop();
-                    bot.follower.goTo(0, 1200, 0).execute();
+                    bot.kodiPursuit.goTo(0, 1200, 0).execute();
                     step = Step.GO_TO_SCORE;
                 }
                 break;
 
             case GO_TO_SCORE:
-                if (bot.follower.finished()) { bot.intake.eject(); timer.reset(); step = Step.RELEASE; }
+                if (bot.kodiPursuit.finished()) {
+                    PathStatus st = bot.kodiPursuit.status();
+                    if (st == PathStatus.NOT_TUNED) break;
+                    if (st != PathStatus.FINISHED) {                 // timed out, lost or killed
+                        bot.intake.stop();
+                        step = Step.DONE;
+                        break;
+                    }
+                    bot.intake.eject();
+                    timer.reset();
+                    step = Step.RELEASE;
+                }
                 break;
 
             case RELEASE:
@@ -55,6 +76,8 @@ try {
 ```
 
 Each `case` is one step: it says what to do while the step lasts and changes `step` when it is done. To change the auto, change the numbers or add a step (a new name in the `Step` enum and a new `case`).
+
+If a drive ends in anything other than `FINISHED` (timed out, localization lost or killed), the auto stops the intake and ends. While the status is `NOT_TUNED`, no step runs.
 
 **Waiting is a timer** (`ElapsedTime`), never `sleep()`. A sleeping OpMode cannot keep the robot, the telemetry or the stop button going.
 

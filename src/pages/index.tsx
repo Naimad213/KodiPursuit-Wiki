@@ -8,7 +8,7 @@ import Layout from '@theme/Layout';
 import PursuitSim from '../components/PursuitSim';
 import styles from './index.module.css';
 
-const PATH_CODE = `bot.follower
+const PATH_CODE = `bot.kodiPursuit
         .goTo(600, 0)         // pass through, keep the heading
         .goTo(600, 600, 90)   // stop here, facing 90 degrees
         .execute();           // returns at once`;

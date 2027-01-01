@@ -32,4 +32,20 @@ bot.robot.driveFieldCentric(x, y, turn);
 
 It does nothing while a path is running.
 
+## Test the drive back to the start {/* #test-the-drive-back */}
+
+Check this before you rely on the A button. Use tuned pursuit values and clear the floor, because the robot drives back without avoiding anything.
+
+1. Mark the robot's position and direction on the floor with tape, then press Init and play. That spot is (0, 0) facing 0.
+2. Drive somewhere else, let go of the sticks and press A.
+3. Wait until `Auto driving` is false, then compare the robot with the mark.
+4. Repeat 5 times from that position, then from several others.
+
+| You see | What to adjust |
+|---|---|
+| Telemetry reads close to `0, 0, 0`, but the robot is off the mark | The position reading is wrong. Run tuner test 2, then check the pod offsets, and `TICKS_PER_MM` with two wheels. |
+| It drives past the start, or swings back | Raise `vBr` / `hBr` (`rBr` for the heading), or lower `vV` / `hV` (`rV`). |
+| It ends `FINISHED`, but not close enough | Lower `toleranceXY` / `toleranceR`, then check them with tuner test 10. |
+| It ends `TIMED_OUT` | Raise `timeoutSec`, or `toleranceXY` / `toleranceR`. |
+
 **Next steps:** read the [KodiPursuit states](./states.md) a path can end in.

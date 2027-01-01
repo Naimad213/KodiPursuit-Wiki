@@ -10,14 +10,14 @@ Un traseu are trei faze, iar fiecare apel aparține exact uneia dintre ele.
 
 ## Coadă, pornire, urmărire {/* #queue-start-follow */}
 
-1. **Coadă.** `goTo(...)` adaugă un waypoint într-o listă și returnează *același* urmăritor, deci `follower.goTo(1, 2).goTo(3, 4)` este doar `follower.goTo(1, 2); follower.goTo(3, 4);` pe o singură linie. Încă nu se mișcă nimic. Un waypoint cu x sau y care nu este finit (NaN sau infinit) este ignorat.
+1. **Coadă.** `goTo(...)` adaugă un waypoint într-o listă și returnează *același* `KodiPursuit`, deci `kodiPursuit.goTo(1, 2).goTo(3, 4)` este doar `kodiPursuit.goTo(1, 2); kodiPursuit.goTo(3, 4);` pe o singură linie. Încă nu se mișcă nimic. Un waypoint cu x sau y care nu este finit (NaN sau infinit) este ignorat.
 2. **Pornire.** `execute()` ia toată lista, **o golește** (ca următorul lanț să înceapă curat) și pornește rularea. Revine imediat. Dacă rulează deja un traseu, `execute()` nu face nimic, iar punctele puse în coadă se pierd: așteaptă întâi `finished()` sau apelează `kill()`.
 3. **Urmărire.** La fiecare 10 ms, un timer citește poziția robotului, alege un punct mai în față pe traseu, transformă eroarea în putere pentru motoare și verifică dacă waypoint-ul a fost atins. Între timp, OpMode-ul tău continuă să ruleze.
 
 ## Înlănțuie două waypoint-uri {/* #chain-two-waypoints */}
 
 ```java
-bot.follower
+bot.kodiPursuit
         .goTo(600, 0)            // queue: go to x = 600 mm, y = 0, keep the heading
         .goTo(600, 600, 90)      // queue: then to (600, 600) and finish facing 90 degrees
         .execute();              // start; returns immediately, the robot drives from a timer
