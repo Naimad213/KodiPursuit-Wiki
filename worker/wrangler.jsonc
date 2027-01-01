@@ -13,8 +13,8 @@
   "vars": {
     // Comma separated. The first language is the default and has no prefix in the docs URLs.
     "LANGUAGES": "en,ro",
-    "DOCS_BASE_URL": "https://naimad213.github.io/KodiPursuit-Wiki",
-    "ALLOWED_ORIGINS": "https://kodikas.site,https://www.kodikas.site,https://naimad213.github.io,http://localhost:3000"
+    "DOCS_BASE_URL": "https://kodipursuit.kodikas.site",
+    "ALLOWED_ORIGINS": "https://kodikas.site,https://www.kodikas.site,https://kodipursuit.kodikas.site,http://localhost:3000"
   },
   // No id: the first `wrangler deploy` creates the namespace and writes its id here.
   "kv_namespaces": [{"binding": "PRESETS"}],

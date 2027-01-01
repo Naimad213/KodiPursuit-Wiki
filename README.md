@@ -1,6 +1,6 @@
 # KodiPursuit docs
 
-The website for [KodiPursuit](https://github.com/Naimad213/KodiPursuit), a pure-pursuit path follower for FTC robots, and [KodiVisualizer](https://github.com/Naimad213/KodiVisualiser). It is built with [Docusaurus](https://docusaurus.io) and published at <https://naimad213.github.io/KodiPursuit-Wiki/>.
+The website for [KodiPursuit](https://github.com/Naimad213/KodiPursuit), a pure-pursuit path follower for FTC robots, and [KodiVisualizer](https://github.com/Naimad213/KodiVisualiser). It is built with [Docusaurus](https://docusaurus.io) and published at <https://kodipursuit.kodikas.site>.
 
 ## Run it
 
@@ -8,7 +8,7 @@ You need Node 24.
 
 ```bash
 npm ci
-npm start                    # English, http://localhost:3000/KodiPursuit-Wiki/
+npm start                    # English, http://localhost:3000
 npm start -- --locale ro     # Romanian (the dev server shows one language at a time)
 npm run build && npm run serve   # the real site, both languages and search
 ```

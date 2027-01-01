@@ -37,7 +37,7 @@ npm run check    # types, tests and a deploy dry run
 Presets are kept in `.wrangler/` on your computer. To read the index from another docs site, for example a local build:
 
 ```bash
-npx wrangler dev --port 8788 --var DOCS_BASE_URL:http://localhost:3000/KodiPursuit-Wiki
+npx wrangler dev --port 8788 --var DOCS_BASE_URL:http://localhost:3000
 ```
 
 ## Deploy it

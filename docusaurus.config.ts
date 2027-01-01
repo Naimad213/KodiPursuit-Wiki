@@ -5,8 +5,9 @@ import {kodiDark, kodiLight} from './src/prism-themes';
 
 const organizationName = 'Naimad213';
 const projectName = 'KodiPursuit-Wiki';
-const url = 'https://naimad213.github.io';
-const baseUrl = `/${projectName}/`;
+// The custom domain is also in static/CNAME.
+const url = 'https://kodipursuit.kodikas.site';
+const baseUrl = '/';
 const library = 'https://github.com/Naimad213/KodiPursuit';
 
 const config: Config = {
@@ -113,7 +114,7 @@ const config: Config = {
       logo: {alt: 'Kodikas Robotics', src: 'img/kodikas-mark-pink.svg', srcDark: 'img/kodikas-mark-lime.svg', width: 19, height: 28},
       items: [
         // Plain links, because every doc shares one sidebar and doc items would all light up together.
-        {to: '/introduction', position: 'left', label: 'Guide', activeBaseRegex: '^(?!.*/(kodivisualiser-|troubleshooting|search)).*/[^/]+$'},
+        {to: '/introduction', position: 'left', label: 'Guide', activeBaseRegex: '^(?!.*/(kodivisualiser-|troubleshooting|search|[a-z]{2}/?$)).*/[^/]+$'},
         {to: '/kodivisualiser-constants', position: 'left', label: 'KodiVisualizer', activeBaseRegex: '/kodivisualiser-'},
         {to: '/troubleshooting', position: 'left', label: 'Troubleshooting'},
         {type: 'localeDropdown', position: 'right'},

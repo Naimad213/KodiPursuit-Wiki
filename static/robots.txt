@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://naimad213.github.io/KodiPursuit-Wiki/sitemap.xml
-Sitemap: https://naimad213.github.io/KodiPursuit-Wiki/ro/sitemap.xml
+Sitemap: https://kodipursuit.kodikas.site/sitemap.xml
+Sitemap: https://kodipursuit.kodikas.site/ro/sitemap.xml

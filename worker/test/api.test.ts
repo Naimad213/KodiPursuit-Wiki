@@ -38,7 +38,7 @@ beforeEach(() => {
   env = {
     LANGUAGES: 'en,ro',
     DOCS_BASE_URL: DOCS,
-    ALLOWED_ORIGINS: `${SITE},https://www.kodikas.site,https://naimad213.github.io,http://localhost:3000`,
+    ALLOWED_ORIGINS: `${SITE},https://www.kodikas.site,https://kodipursuit.kodikas.site,http://localhost:3000`,
     PRESETS: {get: vi.fn(async (key: string) => JSON.parse(kv.get(key) ?? 'null')), put: kvPut},
   } as unknown as Env;
   fetchDocs = vi.fn(async (url: string) => {
@@ -358,7 +358,7 @@ describe('errors', () => {
 });
 
 describe('CORS', () => {
-  it.each([SITE, 'https://www.kodikas.site', 'https://naimad213.github.io', 'http://localhost:3000'])(
+  it.each([SITE, 'https://www.kodikas.site', 'https://kodipursuit.kodikas.site', 'http://localhost:3000'])(
     'echoes %s',
     async (origin) => {
       const res = await get('/v1/health', {headers: {Origin: origin}});
