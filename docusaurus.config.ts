@@ -79,7 +79,7 @@ const config: Config = {
         },
         blog: false,
         theme: {customCss: './src/css/custom.css'},
-        sitemap: {lastmod: 'date', changefreq: null, priority: null, ignorePatterns: ['/**/search']},
+        sitemap: {lastmod: 'date', changefreq: null, priority: null, ignorePatterns: ['/search', '/*/search']},
       } satisfies Preset.Options,
     ],
   ],
