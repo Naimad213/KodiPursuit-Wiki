@@ -12,7 +12,7 @@ KodiPursuit se instalează într-un singur fel: cu Gradle, în Android Studio.
 Deschide `build.dependencies.gradle` și adaugă KodiPursuit în blocul `dependencies { }`:
 
 ```groovy
-implementation 'com.github.Naimad213:KodiPursuit:2.2.0'
+implementation 'com.github.Naimad213:KodiPursuit:2.3.1'
 ```
 
 KodiPursuit vine de pe JitPack. Dacă blocul `allprojects { repositories { } }` din `build.gradle`-ul principal nu are o linie JitPack, adaug-o:
@@ -28,7 +28,7 @@ repositories {
     maven { url 'https://naimad213.github.io/KodiVisualiser/maven' }
 }
 dependencies {
-    implementation 'io.github.naimad213:kodivisualizer:2.1.0'
+    implementation 'io.github.naimad213:kodivisualizer:2.1.1'
 }
 ```
 

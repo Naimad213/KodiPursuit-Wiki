@@ -12,7 +12,7 @@ There is one way to install KodiPursuit: with Gradle in Android Studio.
 Open `build.dependencies.gradle` and add KodiPursuit to your `dependencies { }` block:
 
 ```groovy
-implementation 'com.github.Naimad213:KodiPursuit:2.2.0'
+implementation 'com.github.Naimad213:KodiPursuit:2.3.1'
 ```
 
 KodiPursuit comes from JitPack. If the `allprojects { repositories { } }` block in your root `build.gradle` has no JitPack line, add it:
@@ -28,7 +28,7 @@ repositories {
     maven { url 'https://naimad213.github.io/KodiVisualiser/maven' }
 }
 dependencies {
-    implementation 'io.github.naimad213:kodivisualizer:2.1.0'
+    implementation 'io.github.naimad213:kodivisualizer:2.1.1'
 }
 ```
 
